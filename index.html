@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For the Woman Who Made Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0F172A;--gold:#D4AF37;--gold-light:#F0D060;--gold-dim:#8B7120;
+  --cream:#F8F5F0;--rose:#E8C4C4;--rose-dark:#C9888A;
+  --glass:rgba(255,255,255,0.06);--glass-border:rgba(212,175,55,0.25)
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:'Poppins',sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* CANVAS BG */
+#starCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* SECTIONS */
+section{position:relative;z-index:1}
+
+/* ====== HERO ====== */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:2rem;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(212,175,55,0.08) 0%, transparent 70%)
+}
+.capsule-glow{
+  width:140px;height:140px;border-radius:50%;
+  border:2px solid var(--gold);
+  box-shadow:0 0 40px rgba(212,175,55,0.4),0 0 80px rgba(212,175,55,0.15),inset 0 0 40px rgba(212,175,55,0.1);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 2.5rem;
+  animation:capsulePulse 3s ease-in-out infinite
+}
+.capsule-inner{
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle, rgba(212,175,55,0.3) 0%, rgba(212,175,55,0.05) 100%);
+  border:1px solid rgba(212,175,55,0.5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem
+}
+@keyframes capsulePulse{
+  0%,100%{box-shadow:0 0 40px rgba(212,175,55,0.4),0 0 80px rgba(212,175,55,0.15),inset 0 0 40px rgba(212,175,55,0.1)}
+  50%{box-shadow:0 0 60px rgba(212,175,55,0.6),0 0 120px rgba(212,175,55,0.25),inset 0 0 60px rgba(212,175,55,0.15)}
+}
+.hero-sub{font-size:0.8rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0.7}
+.hero-title{font-size:clamp(2rem,5vw,3.5rem);line-height:1.2;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--cream) 0%,var(--gold-light) 50%,var(--cream) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:1rem;color:rgba(248,245,240,0.6);max-width:480px;line-height:1.8;margin:0 auto 2.5rem}
+.btn-capsule{
+  padding:0.9rem 2.5rem;border:1px solid var(--gold);background:transparent;
+  color:var(--gold);font-family:'Poppins',sans-serif;font-size:0.85rem;letter-spacing:0.15em;
+  text-transform:uppercase;cursor:pointer;border-radius:50px;
+  transition:all 0.4s ease;position:relative;overflow:hidden
+}
+.btn-capsule::before{
+  content:'';position:absolute;inset:0;background:var(--gold);opacity:0;transition:opacity 0.4s
+}
+.btn-capsule:hover::before{opacity:0.1}
+.btn-capsule:hover{box-shadow:0 0 30px rgba(212,175,55,0.3);transform:translateY(-2px)}
+.btn-capsule span{position:relative;z-index:1}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);opacity:0.4;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ====== CHAPTER HEADERS ====== */
+.chapter-header{text-align:center;padding:5rem 2rem 3rem}
+.chapter-label{font-size:0.75rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);opacity:0.7;margin-bottom:1rem}
+.chapter-title{font-size:clamp(1.8rem,4vw,3rem);color:var(--cream);margin-bottom:1rem}
+.chapter-line{width:60px;height:1px;background:var(--gold);margin:0 auto;opacity:0.5}
+
+/* ====== TIMELINE ====== */
+#chapter1{padding-bottom:5rem;background:linear-gradient(180deg,transparent 0%,rgba(212,175,55,0.03) 50%,transparent 100%)}
+.timeline{position:relative;max-width:700px;margin:0 auto;padding:0 1.5rem}
+.timeline::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold),var(--gold),transparent);
+  transform:translateX(-50%);opacity:0.4
+}
+.timeline-card{
+  display:flex;margin-bottom:4rem;opacity:0;transform:translateY(30px);
+  transition:all 0.6s ease
+}
+.timeline-card.visible{opacity:1;transform:translateY(0)}
+.timeline-card:nth-child(odd){flex-direction:row}
+.timeline-card:nth-child(even){flex-direction:row-reverse}
+.timeline-content{
+  width:calc(50% - 30px);background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:16px;padding:1.5rem;backdrop-filter:blur(10px)
+}
+.timeline-card:nth-child(odd) .timeline-content{margin-right:30px}
+.timeline-card:nth-child(even) .timeline-content{margin-left:30px}
+.timeline-dot{
+  position:absolute;left:50%;transform:translateX(-50%);
+  width:12px;height:12px;background:var(--gold);border-radius:50%;
+  border:2px solid var(--black);box-shadow:0 0 15px rgba(212,175,55,0.5);
+  margin-top:1.5rem
+}
+.timeline-photo{
+  width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(232,196,196,0.1));
+  border-radius:8px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;border:1px dashed rgba(212,175,55,0.2)
+}
+.timeline-year{font-size:0.75rem;color:var(--gold);letter-spacing:0.2em;margin-bottom:0.4rem}
+.timeline-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:0.5rem}
+.timeline-desc{font-size:0.82rem;color:rgba(248,245,240,0.6);line-height:1.7}
+@media(max-width:600px){
+  .timeline::before{left:16px}
+  .timeline-card,.timeline-card:nth-child(even){flex-direction:column}
+  .timeline-content,.timeline-card:nth-child(even) .timeline-content{width:100%;margin:0 0 0 40px}
+  .timeline-dot{left:16px}
+}
+
+/* ====== CHAPTER 2 CARDS ====== */
+#chapter2{padding:0 1.5rem 5rem;background:linear-gradient(180deg,transparent,rgba(232,196,196,0.03),transparent)}
+.tribute-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;max-width:800px;margin:0 auto}
+.tribute-card{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;
+  padding:1.8rem 1rem;text-align:center;cursor:pointer;
+  transition:all 0.3s ease;opacity:0;transform:translateY(20px)
+}
+.tribute-card.visible{opacity:1;transform:translateY(0)}
+.tribute-card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,0.5);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.tribute-avatar{
+  width:70px;height:70px;border-radius:50%;margin:0 auto 1rem;
+  background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(232,196,196,0.2));
+  border:2px solid var(--glass-border);display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem
+}
+.tribute-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:0.3rem}
+.tribute-word{font-size:0.75rem;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase}
+
+/* ====== MODAL ====== */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,0.85);z-index:1000;
+  align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(8px)
+}
+.modal-overlay.active{display:flex}
+.modal-box{
+  background:#0F1E38;border:1px solid var(--glass-border);border-radius:24px;
+  padding:2.5rem;max-width:480px;width:100%;position:relative;
+  animation:modalIn 0.4s ease
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{
+  position:absolute;top:1rem;right:1.2rem;background:none;border:none;
+  color:var(--cream);font-size:1.3rem;cursor:pointer;opacity:0.5
+}
+.modal-close:hover{opacity:1}
+.modal-avatar{width:60px;height:60px;border-radius:50%;margin:0 auto 1rem;background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(232,196,196,0.2));border:2px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.modal-name{font-family:'Playfair Display',serif;font-size:1.3rem;text-align:center;color:var(--cream);margin-bottom:0.3rem}
+.modal-word{font-size:0.75rem;color:var(--gold);text-align:center;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem}
+.modal-message{font-size:0.9rem;color:rgba(248,245,240,0.75);line-height:1.8;border-left:2px solid var(--gold);padding-left:1rem;font-style:italic}
+.modal-placeholders{display:flex;gap:0.8rem;margin-top:1.5rem}
+.media-placeholder{
+  flex:1;padding:0.8rem;border:1px dashed rgba(212,175,55,0.3);border-radius:10px;
+  text-align:center;font-size:0.75rem;color:rgba(248,245,240,0.4)
+}
+.media-icon{font-size:1.2rem;margin-bottom:0.3rem}
+
+/* ====== CHAPTER 3 ENVELOPES ====== */
+#chapter3{padding:0 1.5rem 5rem}
+.envelope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:800px;margin:0 auto}
+.envelope-wrap{perspective:1000px}
+.envelope-card{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;
+  padding:2rem 1.5rem;cursor:pointer;transition:all 0.4s ease;
+  opacity:0;transform:translateY(20px);position:relative;overflow:hidden
+}
+.envelope-card.visible{opacity:1;transform:translateY(0)}
+.envelope-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:40%;
+  background:linear-gradient(180deg,rgba(212,175,55,0.08),transparent);
+  pointer-events:none
+}
+.env-icon{font-size:2.5rem;margin-bottom:1rem;display:block;transition:transform 0.3s}
+.envelope-card:hover .env-icon{transform:scale(1.1) rotate(-5deg)}
+.env-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:0.5rem}
+.env-hint{font-size:0.78rem;color:rgba(248,245,240,0.45);line-height:1.6}
+.env-badge{
+  display:inline-block;margin-top:1rem;padding:0.3rem 0.8rem;
+  border:1px solid rgba(212,175,55,0.3);border-radius:20px;
+  font-size:0.7rem;color:var(--gold);letter-spacing:0.1em
+}
+
+/* ====== LETTER MODAL ====== */
+.letter-modal{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,0.9);z-index:1000;
+  align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(10px)
+}
+.letter-modal.active{display:flex}
+.letter-paper{
+  background:#F5F0E8;color:#2C2010;border-radius:4px;
+  max-width:500px;width:100%;padding:3rem;position:relative;
+  box-shadow:0 30px 60px rgba(0,0,0,0.5);
+  animation:letterUnfold 0.6s ease;transform-origin:top center
+}
+@keyframes letterUnfold{from{opacity:0;transform:scaleY(0.3)}to{opacity:1;transform:scaleY(1)}}
+.letter-paper::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:var(--gold-dim)}
+.letter-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:#8B7120}
+.letter-to{font-family:'Playfair Display',serif;font-size:0.85rem;color:#8B7120;margin-bottom:1.5rem}
+.letter-body{font-family:'Playfair Display',serif;font-size:1rem;line-height:1.9;color:#2C2010;font-style:italic}
+.letter-sign{margin-top:2rem;text-align:right;font-family:'Playfair Display',serif;font-size:0.9rem;color:#8B7120}
+
+/* ====== LEGACY WALL ====== */
+#legacy{
+  min-height:80vh;overflow:hidden;position:relative;
+  background:radial-gradient(ellipse at center,rgba(212,175,55,0.05) 0%,transparent 70%)
+}
+.legacy-content{position:relative;z-index:1;padding:5rem 2rem}
+.floating-quotes{position:relative;height:500px;overflow:hidden}
+.fquote{
+  position:absolute;font-family:'Playfair Display',serif;font-style:italic;
+  color:rgba(248,245,240,0.35);font-size:clamp(0.85rem,2vw,1.1rem);
+  white-space:nowrap;animation:floatQuote linear infinite;
+  text-shadow:0 0 20px rgba(212,175,55,0.2)
+}
+.fquote.gold{color:rgba(212,175,55,0.5);font-size:clamp(1rem,2.5vw,1.3rem)}
+@keyframes floatQuote{
+  0%{transform:translateX(110vw)}
+  100%{transform:translateX(-110vw)}
+}
+
+/* ====== BIRTHDAY CHAMBER ====== */
+#birthday{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:3rem 2rem;
+  background:radial-gradient(ellipse 100% 80% at 50% 80%, rgba(212,175,55,0.06) 0%, transparent 60%)
+}
+.cake-container{font-size:8rem;margin:2rem 0;filter:drop-shadow(0 0 30px rgba(212,175,55,0.2));line-height:1}
+.btn-candles{
+  padding:1rem 2.5rem;background:transparent;border:1px solid var(--gold);
+  color:var(--gold);font-family:'Poppins',sans-serif;font-size:0.85rem;
+  letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;border-radius:50px;
+  transition:all 0.3s;margin:1.5rem 0
+}
+.btn-candles:hover{background:rgba(212,175,55,0.1);box-shadow:0 0 20px rgba(212,175,55,0.2)}
+.birthday-reveal{opacity:0;transition:opacity 1.5s ease}
+.birthday-reveal.show{opacity:1}
+.bday-quote{
+  font-family:'Playfair Display',serif;font-size:clamp(1.1rem,3vw,1.6rem);
+  color:rgba(248,245,240,0.7);max-width:500px;margin:0 auto 1.5rem;line-height:1.7
+}
+.bday-final{
+  font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,4rem);
+  color:var(--gold);line-height:1.2;margin:1rem 0
+}
+
+/* ====== CONFETTI ====== */
+.confetti-piece{
+  position:fixed;top:-10px;border-radius:2px;
+  animation:confettiFall linear forwards;z-index:2000;pointer-events:none
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* ====== GUESTBOOK ====== */
+#guestbook{padding:5rem 1.5rem;background:rgba(0,0,0,0.2)}
+.guestbook-inner{max-width:600px;margin:0 auto}
+.guestbook-form{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.guestbook-form input,.guestbook-form textarea{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;
+  padding:0.9rem 1.2rem;color:var(--cream);font-family:'Poppins',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.3s;resize:none
+}
+.guestbook-form input::placeholder,.guestbook-form textarea::placeholder{color:rgba(248,245,240,0.3)}
+.guestbook-form input:focus,.guestbook-form textarea:focus{border-color:rgba(212,175,55,0.5)}
+.btn-sign{
+  padding:0.9rem;background:linear-gradient(135deg,var(--gold-dim),var(--gold));
+  border:none;color:var(--black);font-family:'Poppins',sans-serif;font-weight:600;
+  font-size:0.85rem;letter-spacing:0.1em;cursor:pointer;border-radius:10px;transition:all 0.3s
+}
+.btn-sign:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,0.3)}
+.wishes-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem}
+.wish-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1.2rem 1.5rem}
+.wish-name{font-size:0.8rem;color:var(--gold);font-weight:500;margin-bottom:0.4rem}
+.wish-msg{font-size:0.87rem;color:rgba(248,245,240,0.7);line-height:1.7;font-style:italic}
+
+/* ====== FOOTER ====== */
+footer{padding:3rem 2rem;text-align:center;border-top:1px solid rgba(212,175,55,0.1)}
+.footer-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn-footer{
+  padding:0.7rem 1.5rem;border:1px solid var(--glass-border);background:transparent;
+  color:rgba(248,245,240,0.6);font-family:'Poppins',sans-serif;font-size:0.8rem;
+  letter-spacing:0.1em;cursor:pointer;border-radius:8px;transition:all 0.3s
+}
+.btn-footer:hover{border-color:var(--gold);color:var(--gold)}
+.footer-sign{font-family:'Playfair Display',serif;font-size:1rem;color:rgba(248,245,240,0.3);font-style:italic}
+
+/* ====== NAV ====== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(15,23,42,0.9),transparent);
+  pointer-events:none
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:0.85rem;color:var(--gold);opacity:0.7;pointer-events:all}
+.nav-links{display:flex;gap:1.5rem;pointer-events:all}
+.nav-links a{font-size:0.72rem;color:rgba(248,245,240,0.4);text-decoration:none;letter-spacing:0.1em;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+@media(max-width:500px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+
+<nav>
+  <div class="nav-logo">✦ For the Woman Who Made Us</div>
+  <div class="nav-links">
+    <a href="#chapter1">Memories</a>
+    <a href="#chapter2">Gratitude</a>
+    <a href="#chapter3">Letters</a>
+    <a href="#birthday">Celebrate</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="capsule-glow">
+    <div class="capsule-inner">⟡</div>
+  </div>
+  <div class="hero-sub">A Time Capsule · Opened With Love</div>
+  <h1 class="hero-title">To the woman who made<br>countless memories possible.</h1>
+  <p class="hero-desc">This time capsule contains moments, gratitude, and love collected through the years.</p>
+  <button class="btn-capsule" onclick="document.getElementById('chapter1').scrollIntoView({behavior:'smooth'})">
+    <span>Open The Capsule</span>
+  </button>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- CHAPTER 1 -->
+<section id="chapter1">
+  <div class="chapter-header">
+    <div class="chapter-label">Chapter One</div>
+    <h2 class="chapter-title serif">The Memories We Treasure</h2>
+    <div class="chapter-line"></div>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="timeline-card"><div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-photo">🌅</div>
+        <div class="timeline-year">THE EARLY YEARS</div>
+        <div class="timeline-title">A Childhood Shaped by Love</div>
+        <div class="timeline-desc">From the smallest moments—morning breakfasts and bedtime stories—to the big milestones, you were always there, making the ordinary feel extraordinary.</div>
+      </div>
+    </div>
+    <div class="timeline-card"><div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-photo">🏡</div>
+        <div class="timeline-year">FAMILY GATHERINGS</div>
+        <div class="timeline-title">The Table You Always Set</div>
+        <div class="timeline-desc">Every holiday, every Sunday dinner, every unexpected gathering—you made sure there was room for everyone, and you filled the house with warmth that stays with us still.</div>
+      </div>
+    </div>
+    <div class="timeline-card"><div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-photo">🎉</div>
+        <div class="timeline-year">CELEBRATIONS</div>
+        <div class="timeline-title">Making Every Day Special</div>
+        <div class="timeline-desc">You had a gift for turning ordinary days into celebrations and quiet moments into memories. No birthday went unnoticed, no achievement uncelebrated.</div>
+      </div>
+    </div>
+    <div class="timeline-card"><div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-photo">🌟</div>
+        <div class="timeline-year">MILESTONES</div>
+        <div class="timeline-title">Through Every Turning Point</div>
+        <div class="timeline-desc">First days and last days, hellos and goodbyes, triumphs and tears—you were the constant through every chapter, the anchor that kept us grounded.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section id="chapter2">
+  <div class="chapter-header">
+    <div class="chapter-label">Chapter Two</div>
+    <h2 class="chapter-title serif">What You Mean To Us</h2>
+    <div class="chapter-line"></div>
+  </div>
+  <div class="tribute-grid" id="tributeGrid">
+    <div class="tribute-card" onclick="openModal(0)">
+      <div class="tribute-avatar">👩</div>
+      <div class="tribute-name">From Your Child</div>
+      <div class="tribute-word">Home</div>
+    </div>
+    <div class="tribute-card" onclick="openModal(1)">
+      <div class="tribute-avatar">👤</div>
+      <div class="tribute-name">From the Family</div>
+      <div class="tribute-word">Strength</div>
+    </div>
+    <div class="tribute-card" onclick="openModal(2)">
+      <div class="tribute-avatar">🌸</div>
+      <div class="tribute-name">From Your Grandchild</div>
+      <div class="tribute-word">Kindness</div>
+    </div>
+    <div class="tribute-card" onclick="openModal(3)">
+      <div class="tribute-avatar">⭐</div>
+      <div class="tribute-name">From a Friend</div>
+      <div class="tribute-word">Courage</div>
+    </div>
+    <div class="tribute-card" onclick="openModal(4)">
+      <div class="tribute-avatar">💫</div>
+      <div class="tribute-name">From All of Us</div>
+      <div class="tribute-word">Inspiration</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="tributeModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-avatar" id="mAvatar"></div>
+    <div class="modal-name" id="mName"></div>
+    <div class="modal-word" id="mWord"></div>
+    <p class="modal-message" id="mMessage"></p>
+    <div class="modal-placeholders">
+      <div class="media-placeholder"><div class="media-icon">🎙</div>Voice Message</div>
+      <div class="media-placeholder"><div class="media-icon">🎬</div>Video Message</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 3 -->
+<section id="chapter3">
+  <div class="chapter-header">
+    <div class="chapter-label">Chapter Three</div>
+    <h2 class="chapter-title serif">Letters To Your Future Self</h2>
+    <div class="chapter-line"></div>
+  </div>
+  <div class="envelope-grid" id="envGrid">
+    <div class="envelope-card" onclick="openLetter(0)">
+      <span class="env-icon">💌</span>
+      <div class="env-title">Open On Your Next Birthday</div>
+      <p class="env-hint">A letter sealed with hope for the year ahead</p>
+      <span class="env-badge">Sealed with Love</span>
+    </div>
+    <div class="envelope-card" onclick="openLetter(1)">
+      <span class="env-icon">📜</span>
+      <div class="env-title">Open In Five Years</div>
+      <p class="env-hint">Words written for who you'll become</p>
+      <span class="env-badge">Future Bound</span>
+    </div>
+    <div class="envelope-card" onclick="openLetter(2)">
+      <span class="env-icon">🌸</span>
+      <div class="env-title">Open When You Need A Smile</div>
+      <p class="env-hint">For the hard days, the quiet ones, the in-between</p>
+      <span class="env-badge">Always Ready</span>
+    </div>
+    <div class="envelope-card" onclick="openLetter(3)">
+      <span class="env-icon">🕊</span>
+      <div class="env-title">Open When You Miss Us</div>
+      <p class="env-hint">Distance is just space, love has no borders</p>
+      <span class="env-badge">Close Your Eyes</span>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER MODAL -->
+<div class="letter-modal" id="letterModal">
+  <div class="letter-paper">
+    <button class="letter-close" onclick="closeLetter()">✕</button>
+    <div class="letter-to" id="lTo"></div>
+    <div class="letter-body" id="lBody"></div>
+    <div class="letter-sign" id="lSign"></div>
+  </div>
+</div>
+
+<!-- LEGACY WALL -->
+<section id="legacy">
+  <div class="legacy-content">
+    <div class="chapter-header" style="padding-top:0">
+      <div class="chapter-label">The Legacy</div>
+      <h2 class="chapter-title serif">The Legacy You Created</h2>
+      <div class="chapter-line"></div>
+    </div>
+    <div class="floating-quotes" id="quotesContainer"></div>
+  </div>
+</section>
+
+<!-- BIRTHDAY CHAMBER -->
+<section id="birthday">
+  <div class="chapter-label">The Birthday Chamber</div>
+  <div class="cake-container" id="cakeEl">🎂</div>
+  <button class="btn-candles" id="candleBtn" onclick="lightCandles()">Light the Candles ✦</button>
+  <div class="birthday-reveal" id="bdayReveal">
+    <p class="bday-quote" id="bq1">"The greatest gift inside this capsule was never the memories."</p>
+    <p class="bday-quote" id="bq2" style="opacity:0;transition:opacity 1.5s 1.5s ease">"It was you."</p>
+    <div class="bday-final" id="bqFinal" style="opacity:0;transition:opacity 1.5s 3s ease">Happy Birthday, Mom.</div>
+    <p style="margin-top:1rem;font-size:0.85rem;color:rgba(248,245,240,0.4);opacity:0;transition:opacity 1s 4s ease" id="bqSub">With all our love, forever and always.</p>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section style="padding:5rem 1.5rem;text-align:center">
+  <div class="chapter-label">The Final Surprise</div>
+  <h2 class="chapter-title serif" style="margin:0.8rem 0 3rem">A Message From the Heart</h2>
+  <div style="max-width:640px;margin:0 auto;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:3rem 2rem">
+    <div style="font-size:4rem;margin-bottom:1rem">🎬</div>
+    <p style="color:rgba(248,245,240,0.5);font-size:0.9rem;line-height:1.7">Family Video Montage<br><span style="font-size:0.78rem;opacity:0.6">Upload your family video here to complete the tribute</span></p>
+  </div>
+</section>
+
+<!-- GUESTBOOK -->
+<section id="guestbook">
+  <div class="guestbook-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="chapter-label">Sign the Book</div>
+      <h2 class="chapter-title serif">Birthday Guestbook</h2>
+      <div class="chapter-line"></div>
+    </div>
+    <div class="guestbook-form" id="guestForm">
+      <input type="text" id="wishName" placeholder="Your name">
+      <textarea rows="3" id="wishMsg" placeholder="Leave your birthday wishes here..."></textarea>
+      <button class="btn-sign" onclick="addWish()">Sign the Guestbook ✦</button>
+    </div>
+    <div class="wishes-list" id="wishesList">
+      <div class="wish-card"><div class="wish-name">The Family</div><div class="wish-msg">"Every day with you is a gift we don't take for granted. Happy Birthday, Mom. We love you more than words can say."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-actions">
+    <button class="btn-footer" onclick="alert('Gallery coming soon...')">📸 Family Gallery</button>
+    <button class="btn-footer" onclick="window.print()">⬇ Download Memories</button>
+    <button class="btn-footer" onclick="document.getElementById('guestbook').scrollIntoView({behavior:'smooth'})">✍ Leave a Wish</button>
+  </div>
+  <div class="footer-sign">Made with love, for the woman who gave us everything.</div>
+</footer>
+
+<script>
+// ====== STARS ======
+const canvas=document.getElementById('starCanvas');
+const ctx=canvas.getContext('2d');
+let stars=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+function initStars(){
+  stars=[];
+  for(let i=0;i<200;i++){
+    stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+0.3,alpha:Math.random(),speed:Math.random()*0.003+0.001,drift:Math.random()*0.2-0.1})
+  }
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.alpha+=s.speed*(Math.random()>0.5?1:-1);
+    s.alpha=Math.max(0.1,Math.min(0.9,s.alpha));
+    s.x+=s.drift*0.1;
+    if(s.x<0)s.x=canvas.width;
+    if(s.x>canvas.width)s.x=0;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(212,175,55,${s.alpha})`;ctx.fill()
+  })
+  requestAnimationFrame(drawStars)
+}
+resizeCanvas();initStars();drawStars();
+window.addEventListener('resize',()=>{resizeCanvas();initStars()});
+
+// ====== SCROLL REVEAL ======
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:0.15});
+document.querySelectorAll('.timeline-card,.tribute-card,.envelope-card').forEach(el=>observer.observe(el));
+
+// ====== TRIBUTE DATA ======
+const tributeData=[
+  {avatar:'👩',name:'From Your Child',word:'Home',msg:"No matter where I go or how far I travel, you are the definition of home for me. Your voice, your warmth, your presence—I carry them everywhere. You didn't just raise me; you built the safe place I return to in my heart every single day."},
+  {avatar:'👤',name:'From the Family',word:'Strength',msg:"When the world felt heavy and uncertain, you never let us see you waver. You showed us what it means to carry burdens with grace, to keep showing up even when it's hard. Your strength is the blueprint we all quietly follow."},
+  {avatar:'🌸',name:'From Your Grandchild',word:'Kindness',msg:"You taught me that kindness isn't weakness—it's the bravest thing a person can be. The way you treat everyone, the way you listen without judgment, the way you love without conditions… I hope someday I can be half as kind as you are."},
+  {avatar:'⭐',name:'From a Friend',word:'Courage',msg:"I've watched you face things that would have broken most people, and you faced them with a quiet, unshakeable courage that changed me. You showed me that courage doesn't roar—it whispers 'I'll try again tomorrow.'"},
+  {avatar:'💫',name:'From All of Us',word:'Inspiration',msg:"There are people in this world who make you want to be better just by existing. You are that person for all of us. Your life is a masterclass in love, resilience, grace, and joy. We are better because of you. We are us because of you."}
+];
+
+function openModal(i){
+  const d=tributeData[i];
+  document.getElementById('mAvatar').textContent=d.avatar;
+  document.getElementById('mName').textContent=d.name;
+  document.getElementById('mWord').textContent=d.word;
+  document.getElementById('mMessage').textContent=d.msg;
+  document.getElementById('tributeModal').classList.add('active');
+}
+function closeModal(){document.getElementById('tributeModal').classList.remove('active')}
+document.getElementById('tributeModal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+// ====== LETTERS ======
+const letters=[
+  {to:'To be opened on your next birthday, with fresh eyes and a full heart',body:"Another year has passed, and we hope it brought you more of what you love—laughter that surprised you, quiet moments that restored you, and love from every corner. As you open this, know that we have been thinking of you, rooting for you, celebrating you. May this next year be gentler, brighter, and full of all the things you deserve.",sign:"— With love that grows every year"},
+  {to:'To the woman you will be in five years',body:"We cannot imagine who you will be when you read this, but we know you will be more—more wise, more whole, more you. We hope the years ahead have been kind. We hope you chose yourself. We hope you laughed often and loved deeply. Whatever path you've walked, whatever seasons you've lived through, know that we loved every version of you—including this one.",sign:"— From who we are today"},
+  {to:'For a day when you need a smile',body:"Close your eyes for a moment. Remember the sound of us laughing together around the table. Remember that time something went perfectly wrong and we couldn't stop laughing. Remember how loved you are. You are someone's favorite person. You are the reason rooms feel warmer. On days when the world feels too heavy, we hope this little note makes you smile.",sign:"— We're always with you"},
+  {to:'For when the distance feels too large',body:"We are not always close, but we are always near. In every quiet moment, in every familiar smell, in every song that takes you somewhere else—that is us, finding our way to you. You are never truly alone when you are loved this fiercely. Close your eyes. We are right there. We have always been right there.",sign:"— Forever yours"}
+];
+function openLetter(i){
+  const l=letters[i];
+  document.getElementById('lTo').textContent=l.to;
+  document.getElementById('lBody').textContent=l.body;
+  document.getElementById('lSign').textContent=l.sign;
+  document.getElementById('letterModal').classList.add('active');
+}
+function closeLetter(){document.getElementById('letterModal').classList.remove('active')}
+document.getElementById('letterModal').addEventListener('click',function(e){if(e.target===this)closeLetter()});
+
+// ====== FLOATING QUOTES ======
+const quotes=[
+  {text:'"You taught me resilience."',gold:true,y:80,dur:20},
+  {text:'"You showed me what unconditional love means."',gold:false,y:160,dur:28},
+  {text:'"You taught me how to keep going."',gold:true,y:240,dur:24},
+  {text:'"Every safe place I know, I learned from you."',gold:false,y:320,dur:32},
+  {text:'"You made ordinary moments sacred."',gold:true,y:400,dur:18},
+  {text:'"Your love was the foundation of everything."',gold:false,y:460,dur:26},
+];
+const qc=document.getElementById('quotesContainer');
+quotes.forEach((q,i)=>{
+  const el=document.createElement('div');
+  el.className='fquote'+(q.gold?' gold':'');
+  el.textContent=q.text;
+  el.style.top=q.y+'px';
+  el.style.animationDuration=q.dur+'s';
+  el.style.animationDelay=(-i*3)+'s';
+  qc.appendChild(el);
+});
+
+// ====== CANDLES ======
+let candlesLit=false;
+function lightCandles(){
+  if(candlesLit)return;
+  candlesLit=true;
+  document.getElementById('cakeEl').textContent='🎂';
+  document.getElementById('cakeEl').style.filter='drop-shadow(0 0 50px rgba(212,175,55,0.8))';
+  document.getElementById('cakeEl').style.animation='capsulePulse 2s ease-in-out infinite';
+  document.getElementById('candleBtn').style.opacity='0.3';
+  document.getElementById('candleBtn').disabled=true;
+  launchConfetti();
+  const rev=document.getElementById('bdayReveal');
+  rev.classList.add('show');
+  setTimeout(()=>{document.getElementById('bq2').style.opacity='1'},1500);
+  setTimeout(()=>{document.getElementById('bqFinal').style.opacity='1'},3000);
+  setTimeout(()=>{document.getElementById('bqSub').style.opacity='1'},4000);
+}
+function launchConfetti(){
+  const colors=['#D4AF37','#F0D060','#E8C4C4','#F8F5F0','#FFD700'];
+  for(let i=0;i<120;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.left=Math.random()*100+'vw';
+    c.style.width=(Math.random()*8+4)+'px';
+    c.style.height=(Math.random()*12+6)+'px';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(Math.random()*2+2)+'s';
+    c.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),(Math.random()*2+3)*1000);
+  }
+}
+
+// ====== GUESTBOOK ======
+function addWish(){
+  const name=document.getElementById('wishName').value.trim();
+  const msg=document.getElementById('wishMsg').value.trim();
+  if(!name||!msg)return;
+  const wl=document.getElementById('wishesList');
+  const wc=document.createElement('div');
+  wc.className='wish-card';
+  wc.style.animation='modalIn 0.4s ease';
+  wc.innerHTML=`<div class="wish-name">${name}</div><div class="wish-msg">"${msg}"</div>`;
+  wl.insertBefore(wc,wl.firstChild);
+  document.getElementById('wishName').value='';
+  document.getElementById('wishMsg').value='';
+}
+</script>
+</body>
+</html>
